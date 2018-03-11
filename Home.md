@@ -1,6 +1,6 @@
 Welcome to the osmium-db wiki!
-```
-(async (DB) => {
+```javascript
+(async (DB) => {``
 	const db = new DB('test', 'test', 'testtest');
 	db.defineSchema({
 		categories: {
