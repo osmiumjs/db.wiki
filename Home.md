@@ -1,6 +1,6 @@
 Welcome to the osmium-db wiki!
 ```javascript
-(async (DB) => {``
+(async (DB) => {
 	const db = new DB('test', 'test', 'testtest');
 	db.defineSchema({
 		categories: {
@@ -28,9 +28,10 @@ Welcome to the osmium-db wiki!
 		}
 	});
 
-	await db.sync();
-	await db.crud.create('items', {art: 'BLA'});
+	await db.sync({force: true});
+	let id = (await db.crud.create('items', {art: 'BLA'})).id;
+	await db.crud.update('items', {driver: 'BLA-BLA'}, {id});
 	db.close();
-	
+
 })(require('../osmium-db'));
 ```
