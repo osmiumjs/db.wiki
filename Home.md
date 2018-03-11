@@ -27,11 +27,10 @@ Welcome to the osmium-db wiki!
 			}
 		}
 	});
-	console.log('A1');
-	await db.sync();
-	console.log('A2');
 
+	await db.sync();
 	await db.crud.create('items', {art: 'BLA'});
-	console.log('A3');
+	db.close();
+	
 })(require('../osmium-db'));
 ```
