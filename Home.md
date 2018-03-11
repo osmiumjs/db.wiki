@@ -2,7 +2,7 @@ Welcome to the osmium-db wiki!
 ```
 (async (DB) => {
 	const db = new DB('test', 'test', 'testtest');
-	db.processSchema({
+	db.defineSchema({
 		categories: {
 			'#'        : {timestamps: false},
 			driver     : 'string',
